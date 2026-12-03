@@ -124,6 +124,7 @@ fabric.properties
 !.idea/runConfigurations
 
 ### CMake ###
+/build/
 CMakeLists.txt.user
 CMakeCache.txt
 CMakeFiles
