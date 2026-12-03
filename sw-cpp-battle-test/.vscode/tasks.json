@@ -1,0 +1,19 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "build",
+			"type": "shell",
+			"command": "cmake",
+			"args": ["--workflow", "--preset", "windows-clang"],
+			"linux": {
+				"args": ["--workflow", "--preset", "ubuntu-clang"]
+			},
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": ["$gcc"]
+		}
+	]
+}

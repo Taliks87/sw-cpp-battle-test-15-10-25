@@ -1,0 +1,19 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Debug sw_battle_test",
+			"type": "lldb",
+			"request": "launch",
+			"program": "${workspaceFolder}/build/windows-clang/sw_battle_test.exe",
+			"args": [
+				"${workspaceFolder}/commands_example.txt"
+			],
+			"cwd": "${workspaceFolder}",
+			"preLaunchTask": "build",
+			"linux": {
+				"program": "${workspaceFolder}/build/ubuntu-clang/sw_battle_test"
+			}
+		}
+	]
+}
