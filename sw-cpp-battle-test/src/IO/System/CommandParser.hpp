@@ -4,7 +4,9 @@
 
 #include <functional>
 #include <sstream>
+#include <stdexcept>
 #include <string>
+#include <unordered_map>
 
 namespace sw::io
 {
@@ -20,11 +22,15 @@ namespace sw::io
 			std::string commandName = TCommandData::Name;
 			auto [it, inserted] = _commands.emplace(
 				commandName,
-				[handler = std::move(handler)](std::istream& stream)
+				[handler = std::move(handler), commandName](std::istream& stream)
 				{
 					TCommandData data;
 					CommandParserVisitor visitor(stream);
 					data.visit(visitor);
+					if (!stream)
+					{
+						throw std::runtime_error("Failed to parse command: " + commandName);
+					}
 					handler(std::move(data));
 				});
 			if (!inserted)
