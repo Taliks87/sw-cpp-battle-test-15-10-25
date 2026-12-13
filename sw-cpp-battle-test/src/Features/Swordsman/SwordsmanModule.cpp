@@ -19,7 +19,7 @@ namespace sw::features
 				 .unitType = "Swordsman",
 				 .cell = {command.x, command.y}});
 
-			unit.add<core::Health>(static_cast<int32_t>(command.hp));
+			unit.add<core::Health>(command.hp);
 			unit.add<core::Movement>(1u);
 			unit.add<core::Behaviour>()
 				.add<MeleeAttack>(MeleeAttack::Params{.damage = command.strength})

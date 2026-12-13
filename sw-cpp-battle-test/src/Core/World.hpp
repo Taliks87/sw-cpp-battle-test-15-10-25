@@ -27,16 +27,6 @@ namespace sw::core
 			return _entities.size();
 		}
 
-		Entity& at(size_t index)
-		{
-			return *_entities.at(index);
-		}
-
-		const Entity& at(size_t index) const
-		{
-			return *_entities.at(index);
-		}
-
 		const std::vector<std::unique_ptr<Entity>>& entities() const
 		{
 			return _entities;

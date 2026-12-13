@@ -3,8 +3,8 @@
 #include <Core/Components/Health.hpp>
 #include <Core/Components/Position.hpp>
 #include <Core/Simulation.hpp>
-
 #include <algorithm>
+
 
 namespace sw::core
 {
@@ -12,8 +12,7 @@ namespace sw::core
 	{
 		bool isUnitCandidate(const Entity& source, const Entity& candidate)
 		{
-			return &candidate != &source && isAlive(candidate) && candidate.has<Position>()
-				   && candidate.has<Health>();
+			return &candidate != &source && isAlive(candidate) && candidate.has<Position>() && candidate.has<Health>();
 		}
 
 		bool inShiftedRange(uint32_t distance, const TargetQuery& query, int32_t shift)
@@ -53,8 +52,13 @@ namespace sw::core
 				shift += rule->rangeShift(interaction);
 			}
 
+			if (!allowed)
+			{
+				continue;
+			}
+
 			const uint32_t range = distance(sourcePosition->cell, candidate->get<Position>().cell);
-			if (allowed && inShiftedRange(range, query, shift))
+			if (inShiftedRange(range, query, shift))
 			{
 				targets.push_back(candidate.get());
 			}

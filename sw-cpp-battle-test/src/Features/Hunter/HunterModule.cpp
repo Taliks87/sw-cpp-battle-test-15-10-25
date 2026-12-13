@@ -18,7 +18,7 @@ namespace sw::features
 			core::Entity& unit = simulation.spawn(
 				{.id = command.unitId, .unitType = "Hunter", .cell = {command.x, command.y}});
 
-			unit.add<core::Health>(static_cast<int32_t>(command.hp));
+			unit.add<core::Health>(command.hp);
 			unit.add<core::Movement>(1u);
 			unit.add<core::Behaviour>()
 				.add<RangedAttack>(RangedAttack::Params{

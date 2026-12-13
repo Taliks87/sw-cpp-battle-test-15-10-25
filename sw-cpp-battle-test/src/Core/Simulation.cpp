@@ -154,11 +154,13 @@ namespace sw::core
 		}
 
 		bool canContinue = false;
-		// Entities spawned during the turn start acting from the next one
-		const size_t count = _world.size();
+		// Freeze the actor list for this turn: mid-turn spawns must not act yet,
+		// and must not reallocate the vector under a range-for.
+		const auto& entities = _world.entities();
+		const size_t count = entities.size();
 		for (size_t index = 0; index < count; ++index)
 		{
-			Entity& entity = _world.at(index);
+			Entity& entity = *entities[index];
 			if (!entity.isRemovalScheduled())
 			{
 				canContinue |= playUnit(entity) != TurnResult::Idle;
@@ -231,7 +233,7 @@ namespace sw::core
 	{
 		for (const auto& entity : _world.entities())
 		{
-			if (const auto* health = entity->tryGet<Health>(); health != nullptr && health->hp <= 0)
+			if (const auto* health = entity->tryGet<Health>(); health != nullptr && health->hp == 0)
 			{
 				entity->scheduleRemoval();
 			}

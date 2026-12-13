@@ -6,10 +6,10 @@
 
 namespace sw::core
 {
-	/// @brief Entities with HP <= 0 finish the current turn and are removed before the next one
+	/// @brief Entities with HP == 0 finish the current turn and are removed before the next one
 	struct Health
 	{
-		int32_t hp{};
+		uint32_t hp{};
 	};
 
 	/// @brief Entities without Health are alive until they are explicitly removed
