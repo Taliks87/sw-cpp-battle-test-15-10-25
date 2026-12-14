@@ -11,5 +11,7 @@ namespace sw::features
 		inline constexpr ActionId Move = "Move";
 		inline constexpr ActionId MeleeAttack = "MeleeAttack";
 		inline constexpr ActionId RangedAttack = "RangedAttack";
+		inline constexpr ActionId Heal = "Heal";
+		inline constexpr ActionId MineWatch = "MineWatch";
 	}
 }

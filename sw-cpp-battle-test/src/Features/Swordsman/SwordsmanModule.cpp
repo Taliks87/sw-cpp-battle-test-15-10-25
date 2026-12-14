@@ -1,9 +1,9 @@
 #include "SwordsmanModule.hpp"
 
 #include <Core/Components/Behaviour.hpp>
-#include <Core/Components/Health.hpp>
 #include <Core/Components/Movement.hpp>
 #include <Core/Modules/ModuleContext.hpp>
+#include <Features/Common/MaxHp.hpp>
 #include <Features/Common/MeleeAttack.hpp>
 #include <Features/March/MoveToMarchTarget.hpp>
 #include <IO/Commands/SpawnSwordsman.hpp>
@@ -14,12 +14,10 @@ namespace sw::features
 	{
 		void spawnSwordsman(core::Simulation& simulation, const io::SpawnSwordsman& command)
 		{
-			core::Entity& unit = simulation.spawn(
-				{.id = command.unitId,
-				 .unitType = "Swordsman",
-				 .cell = {command.x, command.y}});
+			core::Entity& unit
+				= simulation.spawn({.id = command.unitId, .unitType = "Swordsman", .cell = {command.x, command.y}});
 
-			unit.add<core::Health>(command.hp);
+			giveHealth(unit, command.hp);
 			unit.add<core::Movement>(1u);
 			unit.add<core::Behaviour>()
 				.add<MeleeAttack>(MeleeAttack::Params{.damage = command.strength})

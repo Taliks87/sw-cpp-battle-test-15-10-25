@@ -5,9 +5,9 @@
 
 - `ActionIds.hpp` — константы идентификаторов действий (`action_id::Move`, `MeleeAttack`, `RangedAttack`).
 - `InteractionKinds.hpp` — константы видов взаимодействия (`interaction_kind::Melee`, `Ranged`, `Support`, `Area`).
-- `Common/` — переиспользуемые действия: `MeleeAttack`, `RangedAttack`, `applyDamage`.
+- `Common/` — переиспользуемые действия: `MeleeAttack`, `RangedAttack`, `Heal`, `applyDamage`, компонент `MaxHp`.
 - `March/` — команда `MARCH`, компонент `MarchTarget`, действие `MoveToMarchTarget`.
-- `Swordsman/`, `Hunter/` — юниты: обработчик команды `SPAWN_*` собирает сущность из компонентов и действий.
+- `Swordsman/`, `Hunter/`, `Tower/`, `Healer/`, `Raven/`, `Mine/` — юниты: обработчик команды `SPAWN_*` собирает сущность из компонентов и действий.
 - `Modules.cpp` — единый список включённых фич.
 
 ## Как включить или отключить фичу
@@ -25,7 +25,7 @@ core::Entity& unit = simulation.spawn({
 	.unitType = "Tower",
 	.cell = {x, y},
 	.occupiesCell = true});
-unit.add<core::Health>(command.hp);
+giveHealth(unit, command.hp);  // Health и MaxHp: лекарь не поднимает HP выше значения при создании
 // без core::Movement юнит статичен
 unit.add<core::Behaviour>()
 	.add<RangedAttack>(RangedAttack::Params{
